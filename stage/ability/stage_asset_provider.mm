@@ -309,6 +309,18 @@ std::vector<uint8_t> StageAssetProvider::GetModuleBuffer(const std::string& modu
     return buffer;
 }
 
+std::shared_ptr<std::vector<uint8_t>> StageAssetProvider::GetSharedModuleBuffer(
+    const std::string& moduleName, std::string& modulePath, bool esmodule)
+{
+    return std::make_shared<std::vector<uint8_t>>(GetModuleBuffer(moduleName, modulePath, esmodule));
+}
+
+std::shared_ptr<std::vector<uint8_t>> StageAssetProvider::GetSharedModuleAbilityBuffer(
+    const std::string& moduleName, const std::string& abilityName, std::string& modulePath, bool esmodule)
+{
+    return std::make_shared<std::vector<uint8_t>>(GetModuleAbilityBuffer(moduleName, abilityName, modulePath, esmodule));
+}
+
 void StageAssetProvider::GetResIndexPath(const std::string& moduleName,
     std::string& appResIndexPath, std::string& sysResIndexPath)
 {

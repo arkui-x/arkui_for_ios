@@ -39,6 +39,10 @@ public:
     std::vector<uint8_t> GetModuleBuffer(const std::string& moduleName, std::string& modulePath, bool esmodule);
     std::vector<uint8_t> GetModuleAbilityBuffer(
         const std::string& moduleName, const std::string& abilityName, std::string& modulePath, bool esmodule);
+    std::shared_ptr<std::vector<uint8_t>> GetSharedModuleBuffer(
+        const std::string& moduleName, std::string& modulePath, bool esmodule);
+    std::shared_ptr<std::vector<uint8_t>> GetSharedModuleAbilityBuffer(
+        const std::string& moduleName, const std::string& abilityName, std::string& modulePath, bool esmodule);
     void GetResIndexPath(const std::string& moduleName, std::string& appResIndexPath, std::string& sysResIndexPath);
 
     std::string GetBundleCodeDir();
