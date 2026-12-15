@@ -309,6 +309,18 @@ std::vector<uint8_t> StageAssetProvider::GetModuleBuffer(const std::string& modu
     return buffer;
 }
 
+std::shared_ptr<std::vector<uint8_t>> StageAssetProvider::GetSharedModuleBuffer(
+    const std::string& moduleName, std::string& modulePath, bool esmodule)
+{
+    return std::make_shared<std::vector<uint8_t>>(GetModuleBuffer(moduleName, modulePath, esmodule));
+}
+
+std::shared_ptr<std::vector<uint8_t>> StageAssetProvider::GetSharedModuleAbilityBuffer(
+    const std::string& moduleName, const std::string& abilityName, std::string& modulePath, bool esmodule)
+{
+    return std::make_shared<std::vector<uint8_t>>(GetModuleAbilityBuffer(moduleName, abilityName, modulePath, esmodule));
+}
+
 void StageAssetProvider::GetResIndexPath(const std::string& moduleName,
     std::string& appResIndexPath, std::string& sysResIndexPath)
 {
@@ -367,7 +379,6 @@ std::vector<uint8_t> StageAssetProvider::GetModuleAbilityBuffer (
     const std::string& moduleName, const std::string& abilityName, std::string& modulePath, bool esmodule)
 {
     printf("%s, moduleName : %s, abilityName : %s", __func__, moduleName.c_str(), abilityName.c_str());
-    std::lock_guard<std::mutex> lock(providerLock_);
     std::vector<uint8_t> buffer;
 
     if (moduleName.empty()) {
@@ -381,6 +392,7 @@ std::vector<uint8_t> StageAssetProvider::GetModuleAbilityBuffer (
         return buffer;
     }
 
+    std::lock_guard<std::mutex> lock(providerLock_);
     NSString *oc_moduleName = GetOCstring(moduleName);
     NSString *oc_abilityName = GetOCstring(abilityName);
     NSString *oc_modulePath = GetOCstring(modulePath);
