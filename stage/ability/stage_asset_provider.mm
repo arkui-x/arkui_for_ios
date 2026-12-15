@@ -379,7 +379,6 @@ std::vector<uint8_t> StageAssetProvider::GetModuleAbilityBuffer (
     const std::string& moduleName, const std::string& abilityName, std::string& modulePath, bool esmodule)
 {
     printf("%s, moduleName : %s, abilityName : %s", __func__, moduleName.c_str(), abilityName.c_str());
-    std::lock_guard<std::mutex> lock(providerLock_);
     std::vector<uint8_t> buffer;
 
     if (moduleName.empty()) {
@@ -393,6 +392,7 @@ std::vector<uint8_t> StageAssetProvider::GetModuleAbilityBuffer (
         return buffer;
     }
 
+    std::lock_guard<std::mutex> lock(providerLock_);
     NSString *oc_moduleName = GetOCstring(moduleName);
     NSString *oc_abilityName = GetOCstring(abilityName);
     NSString *oc_modulePath = GetOCstring(modulePath);
