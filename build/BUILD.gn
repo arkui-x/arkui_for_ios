@@ -96,7 +96,7 @@ ohos_shared_library("arkui_ios") {
     # each as undefined-from-outside, keeping them alive through dead_strip
     # so the matching libarkui_ios.txt entries can take effect.
     "-Wl,-u,__ZN4OHOS3Ace12LogBacktraceEm",
-    "-Wl,-u,__ZN4OHOS3Ace14CallbackLoggerC1ERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEm",
+    "-Wl,-u,__ZN4OHOS3Ace14CallbackLoggerC1EPKcmb",
     "-Wl,-u,__ZN4OHOS3Ace14CallbackLoggerD1Ev",
     "-Wl,-u,__ZN4OHOS3Ace2V212FLEX_ETS_TAGE",
     "-Wl,-u,__ZN4OHOS3Ace2V212GRID_ETS_TAGE",
