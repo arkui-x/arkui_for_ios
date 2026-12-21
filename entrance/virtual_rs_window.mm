@@ -365,6 +365,10 @@ std::shared_ptr<Window> Window::CreateSubWindow(
     LOGI("Window::Createsubwindow with %{public}p", windowView);
     window->SetWindowView(windowView);
     [windowView setWindowDelegate:window];
+    // Tag sub-window surfaces before the surface node is created: the renderer keys the
+    // teardown CA commit off the surface node name ("arkui-x_surface" = page main window
+    // only; sub/self-drawn surfaces must not trigger it).
+    window->isSubWindow_ = true;
     [windowView createSurfaceNode];
     window->IncStrongRef(window.get());
     window->SetWindowName(option->GetWindowName());
@@ -912,7 +916,12 @@ void Window::RequestNextVsync(std::function<void(int64_t, void*)> callback)
 void Window::CreateSurfaceNode(void* layer)
 {
     rsUidriect_ = Rosen::RSUIDirector::Create(nullptr);
-    struct OHOS::Rosen::RSSurfaceNodeConfig rsSurfaceNodeConfig = { .SurfaceNodeName = "arkui-x_surface",
+    // Page main windows use "arkui-x_surface"; sub windows (dialogs/popups/drag previews) use
+    // "arkui-x_surface_sub". The renderer (RSRenderPipelineClient::CreateNodeAndSurface in
+    // appframework) matches the main-window name to enable a teardown CA commit for the
+    // exiting page's stuck last-frame drawable — sub/self-drawn surfaces are excluded.
+    struct OHOS::Rosen::RSSurfaceNodeConfig rsSurfaceNodeConfig = {
+        .SurfaceNodeName = isSubWindow_ ? "arkui-x_surface_sub" : "arkui-x_surface",
         .additionalData = layer };
     surfaceNode_ = Rosen::RSSurfaceNode::Create(rsSurfaceNodeConfig, true, rsUidriect_->GetRSUIContext());
 

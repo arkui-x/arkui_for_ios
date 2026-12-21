@@ -549,6 +549,10 @@ private:
     bool delayNotifyFocusChanged_ = false;
     uint32_t windowId_ = 0;
     uint32_t parentId_ = 0;
+    // True for sub windows (dialogs/popups/drag previews, created via CreateSubWindow). Main
+    // windows stay false. Used to tag the surface node name so the renderer can distinguish
+    // page-main surfaces (which need a teardown CA commit) from sub/self-drawn surfaces.
+    bool isSubWindow_ = false;
     WindowMode windowMode_;
     WindowType windowType_;
     uint32_t backgroundColor_;
